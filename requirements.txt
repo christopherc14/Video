@@ -1,0 +1,6 @@
+openai
+python-dotenv
+manim
+moviepy
+whisper
+pydub
