@@ -1,41 +1,51 @@
 {
-  "video_title": "Understanding Bubble Sort with an Example",
-  "learning_objective": "Learn how the Bubble Sort algorithm sorts an array by repeatedly comparing and swapping adjacent elements, using the example array [3, 2, 1].",
+  "video_title": "Binary Search Explained: Finding 4 in [2,4,5,6,8]",
+  "learning_objective": "Learn how binary search locates a target value efficiently in a sorted array.",
   "scenes": [
     {
       "scene_number": 1,
-      "narration": "Welcome! Today, we'll learn how Bubble Sort works by sorting the array 3, 2, 1 step-by-step.",
-      "visual_suggestion": "Show the array [3, 2, 1] displayed as blocks or boxes with the numbers inside them, calmly arranged horizontally."
+      "narration": "Welcome! Today we'll use binary search to find the number 4 in the sorted array [2,4,5,6,8].",
+      "visual_suggestion": "Show the title “Binary Search” and display the array [2,4,5,6,8] with the target 4 highlighted."
     },
     {
       "scene_number": 2,
-      "narration": "Bubble Sort compares adjacent numbers and swaps them if they are in the wrong order. This way, the largest number 'bubbles up' to the end with each pass.",
-      "visual_suggestion": "Highlight the first two elements, 3 and 2, with a glowing outline or arrows pointing between them to indicate comparison."
+      "narration": "Binary search works on sorted arrays by repeatedly dividing the search range in half. It’s much faster than checking each item one by one.",
+      "visual_suggestion": "Animate the array with a magnifying glass dividing the array into two halves."
     },
     {
       "scene_number": 3,
-      "narration": "First, we compare 3 and 2. Since 3 is bigger than 2, we swap them. Now the array looks like 2, 3, 1.",
-      "visual_suggestion": "Animate the boxes for 3 and 2 swapping positions smoothly, then show the updated array as [2, 3, 1]."
+      "narration": "First, we set two pointers: low at index 0 and high at index 4. These mark the current search range.",
+      "visual_suggestion": "Show arrows labeled “low=0” under 2, and “high=4” under 8."
     },
     {
       "scene_number": 4,
-      "narration": "Next, compare 3 and 1. 3 is greater, so we swap again. Now the array is 2, 1, 3. The largest number 3 has bubbled to the end.",
-      "visual_suggestion": "Highlight 3 and 1, animate swapping them, then display the updated array [2, 1, 3]."
+      "narration": "Next, we calculate the middle index as (low + high) ÷ 2, which is (0 + 4) ÷ 2 = 2. The middle element is 5.",
+      "visual_suggestion": "Highlight index 2 and circle the element 5, while showing the midpoint calculation on screen."
     },
     {
       "scene_number": 5,
-      "narration": "Starting the second pass, compare 2 and 1. Since 2 is bigger, swap them. The array becomes 1, 2, 3.",
-      "visual_suggestion": "Highlight the first two elements 2 and 1, animate swapping them, then show the new array [1, 2, 3]."
+      "narration": "We compare 5 to our target 4. Since 5 is greater, we know 4 must be in the left half. So we move high to mid – 1, which is 1.",
+      "visual_suggestion": "Show 5 with a red cross, then animate the high arrow moving from index 4 to index 1."
     },
     {
       "scene_number": 6,
-      "narration": "Now compare 2 and 3. 2 is smaller, so no swap is needed. The array is fully sorted!",
-      "visual_suggestion": "Highlight 2 and 3 with a checkmark or no-swap symbol, then show the array [1, 2, 3] shining or glowing to indicate sorting is complete."
+      "narration": "Now low is 0 and high is 1. We recalculate mid as (0 + 1) ÷ 2 = 0. The element at index 0 is 2.",
+      "visual_suggestion": "Update pointers under the array, highlight index 0, and circle the number 2."
     },
     {
       "scene_number": 7,
-      "narration": "That's how Bubble Sort works! By repeatedly swapping adjacent out-of-order elements, the array becomes sorted from smallest to largest.",
-      "visual_suggestion": "Show all the steps together quickly with arrows showing swaps, then end with the sorted array prominently displayed."
+      "narration": "We compare 2 to 4. Since 2 is less, 4 must be in the right half. So we move low to mid + 1, which makes low = 1.",
+      "visual_suggestion": "Show 2 with a red cross, then animate the low arrow moving from index 0 to index 1."
+    },
+    {
+      "scene_number": 8,
+      "narration": "Now low and high both point to index 1. Mid = (1 + 1) ÷ 2 = 1. The element at index 1 is 4, our target! We found it.",
+      "visual_suggestion": "Highlight index 1, circle 4 in green, and display “Found at index 1” with a checkmark."
+    },
+    {
+      "scene_number": 9,
+      "narration": "In summary, binary search cut our search range in half each time, finding 4 in just three steps. That’s O(log n) efficiency!",
+      "visual_suggestion": "Show a quick montage of the pointer movements and the final “O(log n)” text with a thumbs-up icon."
     }
   ]
 }

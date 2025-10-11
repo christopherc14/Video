@@ -1,0 +1,13 @@
+# This file is used internally by FFMPEG.
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/3977891868_3656618792_223132457.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_4217992463_280207.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_3797221290_3249800366.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_4217992463_1628968642.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_2399613542_3132579293.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_4217992463_2193210648.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_2375447834_2760408401.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_4217992463_3321060500.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_245324195_1385425629.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_4217992463_505330611.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_3630414081_3906671108.mp4'
+file 'file:/home/akprajwal/Desktop/manim/media/videos/scene_8/1080p60/partial_movie_files/Scene8/2852726489_2844360058_2788992897.mp4'

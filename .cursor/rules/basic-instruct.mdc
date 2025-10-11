@@ -1,0 +1,48 @@
+
+---
+alwaysApply: true
+description: Basic instructions for working on this project, including environment setup, requirements, model usage, output formats, terminal considerations, task management, code structure, and reference to OpenAI Agents SDK documentation.
+---
+
+# Basic Instructions
+
+1. There is a virtual environment created in the root directory. Always use the existing one by running: `source .venv/bin/activate`
+
+2. The `requirements.txt` file does not include versions.
+
+3. Always use the `gpt-4.1-mini` model. No typo here; use this model only.
+
+4. Always use structured outputs (JSON schema) only. Here is the reference code:
+   - Assuming we have a JSON schema defined known as `arch_details_aws_schema`
+   ```
+   response = client.chat.completions.create(
+       model="gpt-4.1-mini",
+       messages=[
+           {"role": "system", "content": "You are a Cloud expert"},
+           {"role": "user", "content": prompt}
+       ],
+       response_format={"type": "json_schema", "json_schema": arch_details_aws_schema}
+   ).choices[0].message.content
+   out = json.loads(response)
+   return out
+   ```
+
+5. Sometimes you may encounter issues while executing terminal commands, such as issues when trying to run scripts or activate the environment. This is because the user is operating from a Bash terminal, but you might have access to a Fish terminal.
+
+6. Do not over-deliver things. Just one task at a time. Be clear and concise.
+
+7. Understand the current code structure to avoid duplication and similar issues.
+
+8. The user will be using the OpenAI Agents SDK to create agents. To access their docs, there is a downloaded Markdown version of their GitHub repo cloned in the root directory named `openai-agents-python`. It has `/docs` and `/examples` corresponding to the latest docs and examples. For every usage of agents, please refer from here because you are not aware of the latest OpenAI Agents SDK framework. Please remember it.
+
+9. Use `load_dotenv` to load the environment variables from the `.env` file. Assume that the `.env` file is present in the root directory and have all the required environment variables for running the project.
+
+10. Always ask for the next task before starting the current task.
+
+11. Avoid Creation of README.md file. Do not create unitl I explicitly ask for it.
+
+12. Do not maintain untidy code. Always keep the code clean and readable. Do not keep adding comments all over the code.
+
+13. For now lets not Implement Agentic Solution. Not use Agent for orchestration. Instead use deterministic serial pre-defined steps.
+---
+

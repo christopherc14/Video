@@ -9,7 +9,10 @@ class Config:
     
     # OpenAI Configuration
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-    OPENAI_MODEL = "gpt-4.1-mini"
+    OPENAI_MODEL = "o4-mini"
+    
+    ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
+    ANTHROPIC_MODEL = "claude-sonnet-4-20250514"
     
     # Output Directories
     OUTPUT_DIR = "output"
@@ -33,6 +36,8 @@ class Config:
         """Validate required configuration"""
         if not cls.OPENAI_API_KEY:
             raise ValueError("OPENAI_API_KEY environment variable is required")
+        if not cls.ANTHROPIC_API_KEY:
+            raise ValueError("ANTHROPIC_API_KEY environment variable is required")
         return True
 
 # Create singleton instance

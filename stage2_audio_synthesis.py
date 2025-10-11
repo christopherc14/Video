@@ -40,7 +40,7 @@ def generate_audio_from_text(text: str, output_path: str) -> str:
             model="gpt-4o-mini-tts",  # Latest TTS model
             voice="coral",  # Optimized for educational content with cheerful tone
             input=text,
-            instructions="Speak in a clear, educational tone suitable for learning."
+            instructions="Speak in a clear, educational tone suitable for learning. Speak slowly, so the user understand like you are explaining."
         )
         
         # Save audio file using streaming response

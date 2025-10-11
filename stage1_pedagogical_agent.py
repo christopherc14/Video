@@ -1,7 +1,7 @@
 import json
 import openai
 from config import config
-from utils import save_json, print_status, validate_environment
+from utils import save_json, print_status, validate_environment, cleanup_all_generated_files
 
 # Initialize OpenAI client
 openai.api_key = config.OPENAI_API_KEY
@@ -82,7 +82,7 @@ def generate_lesson_plan(topic: str) -> dict:
             model=config.OPENAI_MODEL,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": f"Create an educational video lesson plan for: {topic}"}
+                {"role": "user", "content": f"You are world's best teacher. Aim is to create online content to make the student best understand the given topic. Please do not be lazy. Create an educational video lesson plan for: {topic}"}
             ],
             response_format={"type": "json_schema", "json_schema": LESSON_PLAN_SCHEMA}
         )
@@ -117,8 +117,11 @@ def main():
     if not validate_environment():
         return
     
-    # Test with sample topic from TODO
-    test_topic = "Bubble Sort on [3, 2, 1]"
+    # Clean up all previous files when starting Stage 1 (fresh start)
+    cleanup_all_generated_files()
+    
+    # Test with sample topic
+    test_topic = "Binary search [2, 4, 5, 6, 8] search element = 4"
     
     try:
         print_status("Starting Stage 1: Pedagogical Agent", "STAGE1")
