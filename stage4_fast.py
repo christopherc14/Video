@@ -19,7 +19,7 @@ def create_ffmpeg_concat_file(animation_plan: dict) -> str:
         for scene in animation_plan['scenes']:
             scene_num = scene['scene_number']
             video_path = f"media/videos/scene_{scene_num}/1080p60/scene_{scene_num}.mp4"
-            audio_path = scene['voice_file_path']
+            audio_path = f"output/audio/scene_{scene_num}.mp3"
             
             if os.path.exists(video_path) and os.path.exists(audio_path):
                 # Create temporary scene with audio

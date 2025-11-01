@@ -1,69 +1,55 @@
 {
-  "video_title": "Binary Search Explained: Finding 4 in [2,4,5,6,8]",
-  "learning_objective": "Learn how binary search locates a target value efficiently in a sorted array.",
+  "video_title": "Step-by-Step Visualization of K-Means Clustering",
+  "learning_objective": "Viewers will learn how K-means clustering groups data points into k clusters by iteratively assigning points to centroids and updating centroid positions until convergence.",
   "scenes": [
     {
       "scene_number": 1,
-      "narration": "Welcome! Today we'll use binary search to find the number 4 in the sorted array [2,4,5,6,8].",
-      "visual_suggestion": "Show the title “Binary Search” and display the array [2,4,5,6,8] with the target 4 highlighted.",
-      "ssml_script": "<speak>Welcome! Today we'll use binary search to find the number 4 in the sorted array [2,4,5,6,8].</speak>",
+      "narration": "Clustering is an unsupervised learning technique that groups similar data points based on their features. K-means clustering partitions n data points into k clusters by iteratively placing k representative points called centroids. A centroid is the mean position of all data points in its cluster.",
+      "visual_suggestion": "Show a blank 2D scatter plot of unlabeled points. Overlay text definitions: “Clustering: grouping similar points” and “Centroid: mean of cluster points.” Points appear in neutral gray to emphasize lack of clusters.",
+      "ssml_script": "<speak>Clustering is an unsupervised learning technique that groups similar data points based on their features. K-means clustering partitions n data points into k clusters by iteratively placing k representative points called centroids. A centroid is the mean position of all data points in its cluster.</speak>",
       "voice_file_path": "output/audio/scene_1.mp3"
     },
     {
       "scene_number": 2,
-      "narration": "Binary search works on sorted arrays by repeatedly dividing the search range in half. It’s much faster than checking each item one by one.",
-      "visual_suggestion": "Animate the array with a magnifying glass dividing the array into two halves.",
-      "ssml_script": "<speak>Binary search works on sorted arrays by repeatedly dividing the search range in half. It’s much faster than checking each item one by one.</speak>",
+      "narration": "First, choose the number of clusters k. In this example, k = 3 for a dataset of 10 two-dimensional points. Next, initialize the three centroids at random positions in the feature space.",
+      "visual_suggestion": "Draw 10 points with labeled coordinates (e.g., (2,3), (5,1), …) on a 2D plane. Place three large X’s in distinct colors at random locations. Label them C1, C2, C3.",
+      "ssml_script": "<speak>First, choose the number of clusters k. In this example, k = 3 for a dataset of 10 two-dimensional points. Next, initialize the three centroids at random positions in the feature space.</speak>",
       "voice_file_path": "output/audio/scene_2.mp3"
     },
     {
       "scene_number": 3,
-      "narration": "First, we set two pointers: low at index 0 and high at index 4. These mark the current search range.",
-      "visual_suggestion": "Show arrows labeled “low=0” under 2, and “high=4” under 8.",
-      "ssml_script": "<speak>First, we set two pointers: low at index 0 and high at index 4. These mark the current search range.</speak>",
+      "narration": "Assignment step: For each point, compute its Euclidean distance to each centroid using d = sqrt((x_p - x_c)^2 + (y_p - y_c)^2), where (x_p,y_p) are the point’s coordinates and (x_c,y_c) are the centroid’s coordinates. Assign each point to the cluster of the nearest centroid.",
+      "visual_suggestion": "Highlight one sample point at (2,3). Draw lines to each centroid C1, C2, C3 with distance labels d1, d2, d3. Show the formula d = sqrt((2 - x_c)^2 + (3 - y_c)^2) and calculate one value. Color the sample point to match its nearest centroid color. Then animate all other points adopting their nearest-color fill.",
+      "ssml_script": "<speak>Assignment step: For each point, compute its Euclidean distance to each centroid using d = sqrt((x_p - x_c)^2 + (y_p - y_c)^2), where (x_p,y_p) are the point’s coordinates and (x_c,y_c) are the centroid’s coordinates. Assign each point to the cluster of the nearest centroid.</speak>",
       "voice_file_path": "output/audio/scene_3.mp3"
     },
     {
       "scene_number": 4,
-      "narration": "Next, we calculate the middle index as (low + high) ÷ 2, which is (0 + 4) ÷ 2 = 2. The middle element is 5.",
-      "visual_suggestion": "Highlight index 2 and circle the element 5, while showing the midpoint calculation on screen.",
-      "ssml_script": "<speak>Next, we calculate the middle index as (low + high) ÷ 2, which is (0 + 4) ÷ 2 = 2. The middle element is 5.</speak>",
+      "narration": "Update step: For each cluster, recompute its centroid as the mean of all its assigned points: x_c_new = (1/n) Σ x_i, y_c_new = (1/n) Σ y_i, where n is the number of points in the cluster. Move each centroid to this new mean position.",
+      "visual_suggestion": "Select one cluster’s colored points. Show a summation expression Σ x_i and Σ y_i with the points’ coordinate values plugged in. Compute x_c_new and y_c_new and animate the centroid X smoothly moving to the calculated mean location.",
+      "ssml_script": "<speak>Update step: For each cluster, recompute its centroid as the mean of all its assigned points: x_c_new = (1/n) Σ x_i, y_c_new = (1/n) Σ y_i, where n is the number of points in the cluster. Move each centroid to this new mean position.</speak>",
       "voice_file_path": "output/audio/scene_4.mp3"
     },
     {
       "scene_number": 5,
-      "narration": "We compare 5 to our target 4. Since 5 is greater, we know 4 must be in the left half. So we move high to mid – 1, which is 1.",
-      "visual_suggestion": "Show 5 with a red cross, then animate the high arrow moving from index 4 to index 1.",
-      "ssml_script": "<speak>We compare 5 to our target 4. Since 5 is greater, we know 4 must be in the left half. So we move high to mid – 1, which is 1.</speak>",
+      "narration": "Repeat assignment and update steps. In each iteration, points may switch clusters and centroids shift. Continue until centroid movements fall below a small threshold and assignments stop changing, signaling convergence.",
+      "visual_suggestion": "Animate a second assignment: points near cluster boundaries smoothly change color. Then recalculate centroids and animate their movement. Display “Iteration 2” in a corner. Optionally show a small table of centroid coordinates before and after.",
+      "ssml_script": "<speak>Repeat assignment and update steps. In each iteration, points may switch clusters and centroids shift. Continue until centroid movements fall below a small threshold and assignments stop changing, signaling convergence.</speak>",
       "voice_file_path": "output/audio/scene_5.mp3"
     },
     {
       "scene_number": 6,
-      "narration": "Now low is 0 and high is 1. We recalculate mid as (0 + 1) ÷ 2 = 0. The element at index 0 is 2.",
-      "visual_suggestion": "Update pointers under the array, highlight index 0, and circle the number 2.",
-      "ssml_script": "<speak>Now low is 0 and high is 1. We recalculate mid as (0 + 1) ÷ 2 = 0. The element at index 0 is 2.</speak>",
+      "narration": "At convergence, centroids no longer move significantly and cluster assignments remain fixed. The algorithm has partitioned the data into k clusters that minimize the sum of squared distances within each cluster.",
+      "visual_suggestion": "Display the final colored clusters on the scatter plot with centroids marked by X’s. Draw faint dashed circles around each centroid to illustrate cluster regions. Show small arrows of zero length at centroids to imply no further movement.",
+      "ssml_script": "<speak>At convergence, centroids no longer move significantly and cluster assignments remain fixed. The algorithm has partitioned the data into k clusters that minimize the sum of squared distances within each cluster.</speak>",
       "voice_file_path": "output/audio/scene_6.mp3"
     },
     {
       "scene_number": 7,
-      "narration": "We compare 2 to 4. Since 2 is less, 4 must be in the right half. So we move low to mid + 1, which makes low = 1.",
-      "visual_suggestion": "Show 2 with a red cross, then animate the low arrow moving from index 0 to index 1.",
-      "ssml_script": "<speak>We compare 2 to 4. Since 2 is less, 4 must be in the right half. So we move low to mid + 1, which makes low = 1.</speak>",
+      "narration": "Common considerations: K-means is sensitive to initial centroid placement and may converge to a local minimum. It also requires choosing k in advance. The elbow method can help select k by plotting the sum of squared distances versus k. Running the algorithm multiple times with different initializations reduces poor outcomes.",
+      "visual_suggestion": "Split the screen: left side shows two clustering results from different initial centroids with noticeably different boundaries; right side shows an “elbow plot” of sum of squared distances on the y-axis against k on the x-axis, with an elbow highlighted at k=3.",
+      "ssml_script": "<speak>Common considerations: K-means is sensitive to initial centroid placement and may converge to a local minimum. It also requires choosing k in advance. The elbow method can help select k by plotting the sum of squared distances versus k. Running the algorithm multiple times with different initializations reduces poor outcomes.</speak>",
       "voice_file_path": "output/audio/scene_7.mp3"
-    },
-    {
-      "scene_number": 8,
-      "narration": "Now low and high both point to index 1. Mid = (1 + 1) ÷ 2 = 1. The element at index 1 is 4, our target! We found it.",
-      "visual_suggestion": "Highlight index 1, circle 4 in green, and display “Found at index 1” with a checkmark.",
-      "ssml_script": "<speak>Now low and high both point to index 1. Mid = (1 + 1) ÷ 2 = 1. The element at index 1 is 4, our target! We found it.</speak>",
-      "voice_file_path": "output/audio/scene_8.mp3"
-    },
-    {
-      "scene_number": 9,
-      "narration": "In summary, binary search cut our search range in half each time, finding 4 in just three steps. That’s O(log n) efficiency!",
-      "visual_suggestion": "Show a quick montage of the pointer movements and the final “O(log n)” text with a thumbs-up icon.",
-      "ssml_script": "<speak>In summary, binary search cut our search range in half each time, finding 4 in just three steps. That’s O(log n) efficiency!</speak>",
-      "voice_file_path": "output/audio/scene_9.mp3"
     }
   ]
 }

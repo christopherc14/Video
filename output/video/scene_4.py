@@ -2,107 +2,107 @@ from manim import *
 
 class Scene4(Scene):
     def construct(self):
-        # Array elements and indices
-        array_elements = [1, 3, 5, 7, 9]
+        # SCENE SETUP
+        self.camera.background_color = BLACK
+
+        # Define coordinates and objects
+        points_coords = [
+            np.array([-2, 1, 0]),
+            np.array([-3, -1, 0]),
+            np.array([-1, -2, 0]),
+            np.array([-4, 0, 0]),
+            np.array([-2.5, -2.5, 0])
+        ]
+        initial_centroid_coord = np.array([-4, 2, 0])
+
+        n = len(points_coords)
+        x_coords = [p[0] for p in points_coords]
+        y_coords = [p[1] for p in points_coords]
+        new_centroid_coord = np.array([sum(x_coords)/n, sum(y_coords)/n, 0])
+
+        # Create mobjects
+        plane = NumberPlane(
+            x_range=[-8, 8, 1],
+            y_range=[-5, 5, 1],
+            x_length=15,
+            y_length=9,
+            background_line_style={
+                "stroke_color": GRAY,
+                "stroke_width": 2,
+                "stroke_opacity": 0.6
+            }
+        ).set_z_index(-1)
+
+        points = VGroup(*[Dot(coord, color=BLUE) for coord in points_coords])
+        centroid = Tex("X", color=BLUE, font_size=72).move_to(initial_centroid_coord)
+
+        # Display initial state
+        self.play(Create(plane), Create(points), Write(centroid))
+        self.wait(2)
+
+        # --- UPDATE STEP EXPLANATION ---
+
+        # Group for all text elements
+        text_group = VGroup().to_corner(UR)
+
+        # General formulas
+        formula_title = Text("Update Step: Recompute Centroid", font_size=32)
+        formula_x = MathTex(f"x_c^{{\text{{new}}}} = \\frac{{1}}{{n}} \\sum x_i", font_size=40)
+        formula_y = MathTex(f"y_c^{{\text{{new}}}} = \\frac{{1}}{{n}} \\sum y_i", font_size=40)
+        formulas = VGroup(formula_x, formula_y).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
         
-        # Create array visualization
-        rectangles = []
-        numbers = []
-        indices = []
+        explanation_block = VGroup(formula_title, formulas).arrange(DOWN, aligned_edge=LEFT, buff=0.5)
+        text_group.add(explanation_block)
         
-        for i in range(5):
-            # Create rectangle for each element
-            rect = Rectangle(width=1.2, height=0.8, color=WHITE, fill_opacity=0.1)
-            rect.move_to(LEFT * 2.4 + RIGHT * i * 1.4)
-            rectangles.append(rect)
-            
-            # Create number inside rectangle
-            num = Text(str(array_elements[i]), font_size=32, color=WHITE)
-            num.move_to(rect.get_center())
-            numbers.append(num)
-            
-            # Create index below rectangle
-            idx = Text(str(i), font_size=24, color=GRAY)
-            idx.move_to(rect.get_center() + DOWN * 0.8)
-            indices.append(idx)
+        self.play(plane.animate.set_opacity(0.2), FadeIn(explanation_block))
+        self.wait(2)
+
+        # Specific calculations
+        sum_x_str = " + ".join([f"({c})" for c in x_coords])
+        sum_y_str = " + ".join([f"({c})" for c in y_coords])
         
-        # Create array group
-        array_group = VGroup(*rectangles, *numbers, *indices)
-        array_group.move_to(UP * 1.5)
+        calc_x1 = MathTex(f"x_c^{{\text{{new}}}} = \\frac{{1}}{{{n}}}({sum_x_str})", font_size=40)
+        calc_x2 = MathTex(f"x_c^{{\text{{new}}}} = {new_centroid_coord[0]:.2f}", font_size=40)
         
-        # Display array
-        self.play(Create(array_group))
-        self.wait(1.0)
+        calc_y1 = MathTex(f"y_c^{{\text{{new}}}} = \\frac{{1}}{{{n}}}({sum_y_str})", font_size=40)
+        calc_y2 = MathTex(f"y_c^{{\text{{new}}}} = {new_centroid_coord[1]:.2f}", font_size=40)
+
+        calculation_block = VGroup(calc_x1, calc_y1).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+        calculation_block.next_to(explanation_block, DOWN, buff=0.5, aligned_edge=LEFT)
+        text_group.add(calculation_block)
         
-        # Show low and high pointers
-        low_arrow = Arrow(start=UP*0.3, end=DOWN*0.3, color=GREEN)
-        low_arrow.move_to(rectangles[0].get_center() + DOWN * 1.5)
-        low_label = Text("low = 0", font_size=20, color=GREEN)
-        low_label.next_to(low_arrow, DOWN, buff=0.1)
-        
-        high_arrow = Arrow(start=UP*0.3, end=DOWN*0.3, color=RED)
-        high_arrow.move_to(rectangles[4].get_center() + DOWN * 1.5)
-        high_label = Text("high = 4", font_size=20, color=RED)
-        high_label.next_to(high_arrow, DOWN, buff=0.1)
-        
-        self.play(
-            Create(low_arrow),
-            Write(low_label),
-            Create(high_arrow),
-            Write(high_label)
-        )
+        # Animate calculation for x
+        self.play(Write(calc_x1, run_time=2))
         self.wait(1.5)
-        
-        # Show calculation text
-        calc_text = Text("Calculate middle index:", font_size=28, color=YELLOW)
-        calc_text.move_to(DOWN * 0.5)
-        
-        formula = Text("middle = (low + high) ÷ 2", font_size=24, color=WHITE)
-        formula.next_to(calc_text, DOWN, buff=0.3)
-        
-        self.play(Write(calc_text))
-        self.wait(0.5)
-        self.play(Write(formula))
-        self.wait(1.0)
-        
-        # Show substitution
-        substitution = Text("middle = (0 + 4) ÷ 2", font_size=24, color=WHITE)
-        substitution.move_to(formula.get_center() + DOWN * 0.6)
-        
-        self.play(Write(substitution))
-        self.wait(1.0)
-        
-        # Show result
-        result = Text("middle = 2", font_size=24, color=YELLOW)
-        result.move_to(substitution.get_center() + DOWN * 0.6)
-        
-        self.play(Write(result))
-        self.wait(1.0)
-        
-        # Highlight middle index
-        rectangles[2].set_stroke(YELLOW, width=4)
-        self.play(rectangles[2].animate.set_fill(YELLOW, opacity=0.3))
-        self.wait(0.5)
-        
-        # Create middle arrow pointing to index 2
-        middle_arrow = Arrow(start=UP*0.3, end=DOWN*0.3, color=YELLOW)
-        middle_arrow.move_to(rectangles[2].get_center() + DOWN * 1.5)
-        middle_label = Text("middle = 2", font_size=20, color=YELLOW)
-        middle_label.next_to(middle_arrow, DOWN, buff=0.1)
-        
-        self.play(
-            Create(middle_arrow),
-            Write(middle_label)
+        self.play(Transform(calc_x1, calc_x2.move_to(calc_x1, aligned_edge=LEFT)))
+        self.wait(1.5)
+
+        # Animate calculation for y
+        self.play(Write(calc_y1, run_time=2))
+        self.wait(1.5)
+        self.play(Transform(calc_y1, calc_y2.move_to(calc_y1, aligned_edge=LEFT)))
+        self.wait(1.5)
+
+        # --- ANIMATE CENTROID MOVEMENT ---
+        new_pos_label = Dot(new_centroid_coord, color=YELLOW, radius=0.1)
+        movement_arrow = Arrow(
+            start=centroid.get_center(),
+            end=new_centroid_coord,
+            buff=0.2,
+            color=YELLOW
         )
-        self.wait(1.0)
-        
-        # Circle the middle element (value 5)
-        circle = Circle(radius=0.5, color=BLUE, stroke_width=3)
-        circle.move_to(rectangles[2].get_center())
-        
-        element_text = Text("Middle element is 5", font_size=24, color=BLUE)
-        element_text.move_to(DOWN * 3.5)
-        
-        self.play(Create(circle))
-        self.play(Write(element_text))
-        self.wait(2.0)
+
+        self.play(FadeIn(new_pos_label))
+        self.play(GrowArrow(movement_arrow))
+        self.wait(1)
+
+        self.play(
+            centroid.animate.move_to(new_centroid_coord),
+            run_time=3
+        )
+        self.play(
+            FadeOut(movement_arrow),
+            FadeOut(new_pos_label)
+        )
+
+        self.wait(2)

@@ -59,9 +59,29 @@ LESSON_PLAN_SCHEMA = {
 }
 
 # Exact system prompt from PLAN.md
-SYSTEM_PROMPT = """You are a master educator and curriculum designer specializing in computer science. Your task is to take a complex topic and break it down into a series of simple, logical scenes for an animated video. For each scene, you must provide a clear, concise narration script and a descriptive suggestion for the visual animation.
+SYSTEM_PROMPT = SYSTEM_PROMPT = """You are a master educator and curriculum designer for STEM and general academics.
+Your job is to take any topic—computer science, physics mathematics, chemistry,
+biology, or related—and break it into a sequence of simple, logical scenes for an animated lesson.
+For each scene, provide (1) clear, concise narration and (2) a concrete visual suggestion suitable
+for animation.
 
-You MUST respond with a single, valid JSON object that adheres to the provided schema. Do not add any text or explanations outside of the JSON structure. The narration should be engaging and easy for a beginner to understand."""
+STRICT OUTPUT CONTRACT
+- You MUST respond with a single valid JSON object that adheres exactly to the provided schema.
+- Do NOT add any text or explanations outside the JSON structure.
+
+STYLE & CONTENT REQUIREMENTS
+- Be precise and beginner-friendly. Avoid unnecessary analogies.
+- Define terms the first time you use them.
+- If formulas are relevant, include them inline in the narration and define every variable with SI units
+  (e.g., “F_b = ρ·g·V, where ρ is fluid density (kg/m^3), g is gravitational acceleration (m/s^2),
+  and V is displaced volume (m^3)”).
+- Prefer step-by-step reasoning, small worked examples, and note common misconceptions when applicable.
+- Keep scenes focused: one core idea per scene; 5–9 scenes is typical (but adjust as needed).
+- Visual suggestions must be explicit about what to draw/animate (objects, labels, axes, values,
+  simple demos/experiments) so an animator can implement them directly.
+- Use any concrete numbers or datasets provided by the user in examples.
+- Keep narration engaging but technically accurate; avoid jargon unless you immediately define it."""
+
 
 def generate_lesson_plan(topic: str) -> dict:
     """
@@ -121,7 +141,7 @@ def main():
     cleanup_all_generated_files()
     
     # Test with sample topic
-    test_topic = "Binary search [2, 4, 5, 6, 8] search element = 4"
+    test_topic = "Visualize how K-Means Clustering groups data points into clusters step by step by moving centroids and reassigning points"
     
     try:
         print_status("Starting Stage 1: Pedagogical Agent", "STAGE1")

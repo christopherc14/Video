@@ -11,8 +11,13 @@ class Config:
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
     OPENAI_MODEL = "o4-mini"
     
+    # Anthropic Configuration
     ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
     ANTHROPIC_MODEL = "claude-sonnet-4-20250514"
+    
+    # ✅ Gemini Configuration (added)
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+    GEMINI_MODEL = "gemini-2.5-pro"
     
     # Output Directories
     OUTPUT_DIR = "output"
@@ -38,7 +43,9 @@ class Config:
             raise ValueError("OPENAI_API_KEY environment variable is required")
         if not cls.ANTHROPIC_API_KEY:
             raise ValueError("ANTHROPIC_API_KEY environment variable is required")
+        if not cls.GEMINI_API_KEY:
+            raise ValueError("GEMINI_API_KEY environment variable is required")
         return True
 
 # Create singleton instance
-config = Config() 
+config = Config()
